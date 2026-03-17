@@ -21,6 +21,7 @@ router.get('/', async (req, res) => {
     } = req.query;
 
     const query: any = { isAvailable: true };
+    const userFilters: any[] = [];
 
     // Filter by activity
     if (activity) {
@@ -29,7 +30,23 @@ router.get('/', async (req, res) => {
 
     // Filter by city
     if (city) {
-      const users = await User.find({ 'location.city': new RegExp(city as string, 'i') }).select('_id');
+      userFilters.push({ 'location.city': new RegExp(city as string, 'i') });
+    }
+
+    // Search by name
+    if (search) {
+      userFilters.push({ name: new RegExp(search as string, 'i') });
+    }
+
+    // Apply user filters if any exist
+    if (userFilters.length > 0) {
+      const userQuery: any = { role: 'companion' };
+      if (userFilters.length === 1) {
+        Object.assign(userQuery, userFilters[0]);
+      } else {
+        userQuery.$and = userFilters;
+      }
+      const users = await User.find(userQuery).select('_id');
       query.userId = { $in: users.map((u) => u._id) };
     }
 
@@ -43,15 +60,6 @@ router.get('/', async (req, res) => {
       query['pricing.hourly'] = {};
       if (minPrice) query['pricing.hourly'].$gte = parseFloat(minPrice as string);
       if (maxPrice) query['pricing.hourly'].$lte = parseFloat(maxPrice as string);
-    }
-
-    // Search by name
-    if (search) {
-      const users = await User.find({
-        name: new RegExp(search as string, 'i'),
-        role: 'companion',
-      }).select('_id');
-      query.userId = { $in: users.map((u) => u._id) };
     }
 
     const companions = await Companion.find(query)

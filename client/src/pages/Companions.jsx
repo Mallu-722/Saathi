@@ -49,7 +49,7 @@ const Companions = () => {
     setFilters({ ...filters, [e.target.name]: e.target.value });
   };
 
-  const activities = ['walking', 'party', 'travel', 'hangout', 'talk', 'sports', 'dining', 'shopping'];
+  const activities = ['walking', 'party', 'travel', 'hangout', 'talk', 'sports', 'dining', 'shopping', 'Movie Partner', 'City Guide', 'Gaming', 'Coffee Chat', 'Study Buddy', 'Morning Walk', 'Event Plus-One', 'Call', 'Virtual Chat', 'Friend'];
 
   return (
     <div className="companions-page">

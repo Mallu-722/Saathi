@@ -3,9 +3,9 @@ import mongoose, { Document, Schema } from 'mongoose';
 export interface ICompanion extends Document {
   userId: mongoose.Types.ObjectId;
   activityCategories: string[];
-  bio: string;
-  skills: string[];
-  languages: string[];
+  bio?: string;
+  skills?: string[];
+  languages?: string[];
   availability: {
     days: string[];
     timeSlots: {
@@ -54,6 +54,15 @@ const CompanionSchema = new Schema<ICompanion>(
         'Movie Partner', 'City Guide', 'Gaming', 'Coffee Chat', 'Study Buddy',
         'Morning Walk', 'Event Plus-One', 'Call', 'Virtual Chat', 'Friend'
       ],
+    }],
+    bio: {
+      type: String,
+    },
+    skills: [{
+      type: String,
+    }],
+    languages: [{
+      type: String,
     }],
     availability: {
       days: [{
